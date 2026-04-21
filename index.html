@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nigora Rejabova — English Language Educator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS VARIABLES & THEME ===== */
+:root {
+  --transition: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #080b10;
+  --bg-2: #0d1117;
+  --surface: #111620;
+  --surface-2: #161c28;
+  --border: rgba(255,255,255,0.07);
+  --text: #f0ece4;
+  --text-2: rgba(240,236,228,0.55);
+  --text-3: rgba(240,236,228,0.25);
+  --accent: #c9a84c;
+  --accent-2: #e8c878;
+  --accent-glow: rgba(201,168,76,0.18);
+  --accent-glow-2: rgba(201,168,76,0.05);
+  --card-bg: rgba(17,22,32,0.8);
+  --card-border: rgba(201,168,76,0.12);
+  --noise-opacity: 0.03;
+  --shadow: 0 32px 64px rgba(0,0,0,0.6);
+  --orb-1: radial-gradient(circle at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  --orb-2: radial-gradient(circle at 80% 80%, rgba(100,140,200,0.06) 0%, transparent 60%);
+}
+
+[data-theme="light"] {
+  --bg: #f5f0e8;
+  --bg-2: #ede7d8;
+  --surface: #faf7f0;
+  --surface-2: #f0ebe0;
+  --border: rgba(0,0,0,0.07);
+  --text: #1a1410;
+  --text-2: rgba(26,20,16,0.55);
+  --text-3: rgba(26,20,16,0.25);
+  --accent: #8b6914;
+  --accent-2: #a07d1e;
+  --accent-glow: rgba(139,105,20,0.15);
+  --accent-glow-2: rgba(139,105,20,0.05);
+  --card-bg: rgba(250,247,240,0.85);
+  --card-border: rgba(139,105,20,0.15);
+  --noise-opacity: 0.025;
+  --shadow: 0 32px 64px rgba(0,0,0,0.12);
+  --orb-1: radial-gradient(circle at 20% 20%, rgba(201,168,76,0.1) 0%, transparent 60%);
+  --orb-2: radial-gradient(circle at 80% 80%, rgba(100,140,200,0.06) 0%, transparent 60%);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: clamp(14px, 1.1vw, 16px);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+  cursor: none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.2s, height 0.2s;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 60px;
+  height: 60px;
+  opacity: 0.3;
+}
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== ORBS ===== */
+.orb-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orb-1);
+  transition: background var(--transition);
+}
+
+.orb-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orb-2);
+  transition: background var(--transition);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,11,16,0.4);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+[data-theme="light"] nav {
+  background: rgba(245,240,232,0.6);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  width: 52px;
+  height: 28px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+  overflow: hidden;
+}
+
+.theme-toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+}
+
+.toggle-sun, .toggle-moon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+[data-theme="dark"] .toggle-sun { opacity: 0.3; }
+[data-theme="dark"] .toggle-moon { opacity: 1; }
+[data-theme="light"] .toggle-sun { opacity: 1; }
+[data-theme="light"] .toggle-moon { opacity: 0.3; }
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 50%;
+  transition: transform var(--transition), background var(--transition);
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+[data-theme="light"] .theme-toggle-thumb {
+  transform: translateX(24px);
+}
+
+/* ===== MAIN WRAPPER ===== */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 3rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.9s 0.5s forwards;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  font-weight: 300;
+  color: var(--text-2);
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.85s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #080b10;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+  box-shadow: 0 8px 32px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 48px var(--accent-glow);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ===== 3D HERO VISUAL ===== */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  opacity: 0;
+  animation: fadeIn 1.2s 0.6s forwards;
+}
+
+.hero-3d-wrapper {
+  position: relative;
+  width: 380px;
+  height: 480px;
+  transform-style: preserve-3d;
+  animation: float3d 8s ease-in-out infinite;
+}
+
+@keyframes float3d {
+  0%, 100% { transform: rotateY(-8deg) rotateX(4deg) translateY(0px); }
+  25% { transform: rotateY(-4deg) rotateX(2deg) translateY(-12px); }
+  50% { transform: rotateY(-10deg) rotateX(6deg) translateY(-6px); }
+  75% { transform: rotateY(-6deg) rotateX(3deg) translateY(-14px); }
+}
+
+.card-main {
+  position: absolute;
+  inset: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  backdrop-filter: blur(24px);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.05),
+              0 0 0 1px rgba(201,168,76,0.03);
+  transform-style: preserve-3d;
+  transition: background var(--transition), border-color var(--transition);
+  overflow: hidden;
+}
+
+.card-main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.4;
+}
+
+.card-avatar {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: #080b10;
+  box-shadow: 0 8px 32px var(--accent-glow);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.card-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px dashed var(--accent);
+  opacity: 0.3;
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+
+.card-role {
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  font-family: 'Space Mono', monospace;
+}
+
+.card-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.card-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.stat-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--accent-glow-2);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-badge {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent-glow);
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.05em;
+  width: fit-content;
+}
+
+.badge-pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+/* Floating accent cards */
+.float-card {
+  position: absolute;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.float-card-1 {
+  bottom: -20px;
+  right: -50px;
+  animation: floatCard1 6s ease-in-out infinite;
+}
+
+@keyframes floatCard1 {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(-1deg); }
+}
+
+.float-card-2 {
+  top: 30px;
+  right: -60px;
+  animation: floatCard2 7s ease-in-out infinite 1s;
+}
+
+@keyframes floatCard2 {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.float-label {
+  font-size: 0.65rem;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+  font-family: 'Space Mono', monospace;
+}
+
+.float-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ===== SECTION BASE ===== */
+section {
+  padding: 7rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.section-line {
+  width: 48px;
+  height: 1px;
+  background: var(--accent);
+  margin-top: 1rem;
+  opacity: 0.6;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.about-text p:first-child {
+  font-size: 1.15rem;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.highlight {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.about-langs {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.lang-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-glow-2);
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  padding: 0.5rem 1rem;
+  font-size: 0.78rem;
+  color: var(--text-2);
+  letter-spacing: 0.05em;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.lang-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lang-flag {
+  font-size: 1.1rem;
+}
+
+/* 3D Stats Block */
+.about-stats {
+  perspective: 800px;
+}
+
+.stats-3d-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 2rem;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease, background var(--transition);
+  transform: rotateY(-6deg) rotateX(3deg);
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.3), -4px -4px 0 var(--card-border);
+}
+
+.stats-3d-card:hover {
+  transform: rotateY(0deg) rotateX(0deg);
+}
+
+.stat-item {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-item:last-child { border-bottom: none; }
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-2);
+  letter-spacing: 0.05em;
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+.stat-unit {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  margin-left: 0.2rem;
+}
+
+/* ===== CREDENTIALS ===== */
+.credentials-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.credentials-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7rem 3rem;
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.cred-card {
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.3s, background var(--transition);
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+.cred-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cred-card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  border-color: rgba(201,168,76,0.3);
+}
+
+.cred-card:hover::before { opacity: 1; }
+
+.cred-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-glow);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--card-border);
+}
+
+.cred-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cred-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.cred-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.cred-desc {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ===== SERVICES / OFFERINGS ===== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4rem;
+}
+
+.service-item {
+  background: var(--bg);
+  padding: 2.5rem;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="light"] .service-item {
+  background: var(--surface);
+}
+
+.service-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: var(--accent-glow);
+  transition: height 0.4s ease;
+}
+
+.service-item:hover::after { height: 100%; }
+
+.service-item:hover .service-num {
+  color: var(--accent);
+}
+
+.service-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-3);
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+  display: block;
+  transition: color 0.3s;
+}
+
+.service-icon-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.service-svg-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== TESTIMONIAL BAND ===== */
+.quote-band {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 5rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition);
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  font-style: italic;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.quote-text::before {
+  content: '"';
+  font-size: 5rem;
+  color: var(--accent);
+  opacity: 0.2;
+  line-height: 0;
+  vertical-align: -0.4em;
+  margin-right: 0.1em;
+  font-style: normal;
+}
+
+.quote-source {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+}
+
+/* ===== CONTACT ===== */
+.contact-section {
+  padding: 7rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-info p {
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.contact-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.contact-tg:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+
+.contact-tg svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.4;
+}
+
+.contact-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+
+.contact-card p {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.contact-row:last-of-type { border-bottom: none; }
+
+.contact-row-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-glow);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-row-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-row-label {
+  color: var(--text-3);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+}
+
+.contact-row-value {
+  color: var(--text);
+  margin-top: 0.1rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color var(--transition);
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  letter-spacing: 0.05em;
+}
+
+.footer-copy span {
+  color: var(--accent);
+}
+
+.footer-back {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  text-decoration: none;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-back:hover { color: var(--accent); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ===== THEME TRANSITION OVERLAY ===== */
+.theme-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--accent);
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(0% at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.1s;
+}
+
+.theme-overlay.animating {
+  clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%));
+  opacity: 0.15;
+}
+
+/* ===== ANIMATED SVG ICONS ===== */
+@keyframes drawLine {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes rotateSVG {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+@keyframes scaleIcon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.cred-card:hover .cred-icon svg {
+  animation: scaleIcon 0.6s ease;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { margin-top: 3rem; }
+  .hero-3d-wrapper { width: 280px; height: 360px; }
+  section { padding: 5rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .credentials-grid { grid-template-columns: 1fr; }
+  .credentials-inner { padding: 5rem 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-section { padding: 5rem 1.5rem; }
+  footer { padding: 1.5rem; }
+  .float-card-1, .float-card-2 { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero-name { font-size: 2.5rem; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor-dot" style="position:fixed;pointer-events:none;z-index:9999;top:0;left:0;">
+  <div class="cursor-dot"></div>
+</div>
+<div class="cursor" id="cursor-ring" style="position:fixed;pointer-events:none;z-index:9998;top:0;left:0;">
+  <div class="cursor-ring"></div>
+</div>
+
+<!-- Theme transition overlay -->
+<div class="theme-overlay" id="themeOverlay"></div>
+
+<!-- Background orbs -->
+<div class="orb-container"></div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a href="#" class="nav-logo">N<span>.</span>Rejabova</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <div class="theme-toggle-track">
+      <!-- Sun SVG -->
+      <svg class="toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+        <circle cx="12" cy="12" r="4"/>
+        <line x1="12" y1="2" x2="12" y2="4"/>
+        <line x1="12" y1="20" x2="12" y2="22"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="2" y1="12" x2="4" y2="12"/>
+        <line x1="20" y1="12" x2="22" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <!-- Moon SVG -->
+      <svg class="toggle-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </div>
+    <div class="theme-toggle-thumb"></div>
+  </button>
+</nav>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        English Language Educator
+      </div>
+      <h1 class="hero-name">Nigora<br><em>Rejabova</em></h1>
+      <p class="hero-title">PhD Researcher · TOEFL Certified · 10+ Years of Excellence</p>
+      <p class="hero-desc">
+        Transforming language learning into a journey of discovery. 
+        Academic excellence meets practical fluency — from foundational grammar to advanced academic writing.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.63 1.1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+          Get in Touch
+        </a>
+        <a href="#credentials" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Credentials
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-3d-wrapper">
+        <!-- Main card -->
+        <div class="card-main">
+          <div class="card-avatar">NR</div>
+          <div class="card-name">Nigora Rejabova</div>
+          <div class="card-role">English Educator</div>
+          <div class="card-divider"></div>
+
+          <div class="card-stat">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            Master's Degree — Certified
+          </div>
+          <div class="card-stat">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+            </div>
+            PhD Candidate (Current)
+          </div>
+          <div class="card-stat">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            TOEFL Certified
+          </div>
+          <div class="card-stat">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            English & Korean Language
+          </div>
+
+          <div class="card-badge">
+            <span class="badge-pulse"></span>
+            Available for Sessions
+          </div>
+        </div>
+
+        <!-- Floating cards -->
+        <div class="float-card float-card-1">
+          <div class="float-label">Experience</div>
+          <div class="float-value">10+</div>
+          <div style="font-size:0.65rem;color:var(--text-3);margin-top:0.2rem;">Years</div>
+        </div>
+
+        <div class="float-card float-card-2">
+          <div class="float-label">Fluency</div>
+          <div class="float-value" style="font-size:1.1rem;">EN · KO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-header">
+        <span class="section-number">01 — About</span>
+        <h2 class="section-title">Passion for<br><em>Language</em></h2>
+        <div class="section-line"></div>
+      </div>
+      <p>
+        With over a decade immersed in the worlds of English and Korean language, 
+        I bring a rare depth of academic knowledge and lived linguistic experience to every lesson.
+      </p>
+      <p>
+        My journey began as a language learner and evolved into a calling — 
+        as a <span class="highlight">Master's graduate</span>, current <span class="highlight">PhD researcher</span>, 
+        and <span class="highlight">TOEFL-certified educator</span>, I understand the challenges and breakthroughs 
+        students face at every level.
+      </p>
+      <p>
+        My teaching philosophy centers on building genuine communicative competence — 
+        not just grammar rules, but the confidence to think and express yourself in English with clarity and precision.
+      </p>
+      <div class="about-langs">
+        <div class="lang-chip"><span class="lang-flag">🇬🇧</span> English</div>
+        <div class="lang-chip"><span class="lang-flag">🇰🇷</span> Korean</div>
+        <div class="lang-chip"><span class="lang-flag">🇺🇿</span> Uzbek</div>
+      </div>
+    </div>
+
+    <div class="about-stats reveal reveal-delay-2">
+      <div class="stats-3d-card">
+        <div class="stat-item">
+          <span class="stat-label">Years of Teaching</span>
+          <span class="stat-number">10<span class="stat-unit">+</span></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Academic Degree</span>
+          <span class="stat-number" style="font-size:1.2rem;">M.Sc.</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Current Research</span>
+          <span class="stat-number" style="font-size:1.2rem;">PhD</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">TOEFL Certification</span>
+          <span class="stat-number" style="font-size:1.2rem;">✓</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Languages</span>
+          <span class="stat-number">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CREDENTIALS ===== -->
+<div class="credentials-section" id="credentials">
+  <div class="credentials-inner">
+    <div class="section-header reveal">
+      <span class="section-number">02 — Credentials</span>
+      <h2 class="section-title">Academic &amp;<br><em>Professional</em> Achievements</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="credentials-grid">
+      <!-- Master's -->
+      <div class="cred-card reveal reveal-delay-1">
+        <div class="cred-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="cred-tag">Academic</span>
+        <h3 class="cred-title">Master's Degree</h3>
+        <p class="cred-desc">
+          Certified graduate with a Master's degree in linguistics and language education, 
+          providing a rigorous academic foundation for teaching methodology.
+        </p>
+      </div>
+
+      <!-- PhD -->
+      <div class="cred-card reveal reveal-delay-2">
+        <div class="cred-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <span class="cred-tag">In Progress</span>
+        <h3 class="cred-title">PhD Research</h3>
+        <p class="cred-desc">
+          Currently pursuing doctoral research, maintaining a commitment to academic excellence 
+          and applying cutting-edge pedagogical insights directly to student learning.
+        </p>
+      </div>
+
+      <!-- TOEFL -->
+      <div class="cred-card reveal reveal-delay-3">
+        <div class="cred-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="cred-tag">Certified</span>
+        <h3 class="cred-title">TOEFL Certified</h3>
+        <p class="cred-desc">
+          Internationally recognized TOEFL certification demonstrating advanced proficiency 
+          and readiness to teach English for academic and professional purposes.
+        </p>
+      </div>
+
+      <!-- Experience -->
+      <div class="cred-card reveal reveal-delay-2">
+        <div class="cred-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <span class="cred-tag">10+ Years</span>
+        <h3 class="cred-title">English Mastery</h3>
+        <p class="cred-desc">
+          Over a decade of dedicated English language study, teaching, and research — 
+          building deep intuitive understanding of the language at every level.
+        </p>
+      </div>
+
+      <!-- Korean -->
+      <div class="cred-card reveal reveal-delay-3">
+        <div class="cred-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <span class="cred-tag">Bilingual</span>
+        <h3 class="cred-title">Korean Language</h3>
+        <p class="cred-desc">
+          10+ years of Korean language study alongside English, 
+          offering unique multilingual perspective and cross-cultural communication insights.
+        </p>
+      </div>
+
+      <!-- Teaching -->
+      <div class="cred-card reveal reveal-delay-4">
+        <div class="cred-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <span class="cred-tag">Teaching</span>
+        <h3 class="cred-title">Educator</h3>
+        <p class="cred-desc">
+          Dedicated educator with proven results across multiple proficiency levels — 
+          from beginner foundations to advanced academic and professional English.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-number">03 — Services</span>
+    <h2 class="section-title">What I<br><em>Offer</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-item reveal reveal-delay-1">
+      <span class="service-num">01</span>
+      <div class="service-icon-wrap">
+        <!-- Animated book icon -->
+        <svg class="service-svg-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="6" width="24" height="28" rx="2" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="100" stroke-dashoffset="100" style="animation: drawLine 1.5s 0.5s forwards ease-out;"/>
+          <line x1="13" y1="13" x2="27" y2="13" stroke="var(--accent)" stroke-width="1.5" opacity="0.5"/>
+          <line x1="13" y1="18" x2="27" y2="18" stroke="var(--accent)" stroke-width="1.5" opacity="0.5"/>
+          <line x1="13" y1="23" x2="21" y2="23" stroke="var(--accent)" stroke-width="1.5" opacity="0.5"/>
+        </svg>
+        <h3 class="service-title">General English</h3>
+      </div>
+      <p class="service-desc">
+        Comprehensive English lessons covering grammar, vocabulary, reading, writing, listening and speaking. 
+        Tailored to your current level and learning goals — from A1 to C2.
+      </p>
+    </div>
+
+    <div class="service-item reveal reveal-delay-2">
+      <span class="service-num">02</span>
+      <div class="service-icon-wrap">
+        <svg class="service-svg-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="12" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="80" stroke-dashoffset="80" style="animation: drawLine 1.5s 0.6s forwards ease-out;"/>
+          <path d="M14 20 C14 20 17 15 20 20 C23 25 26 20 26 20" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="service-title">Conversation Practice</h3>
+      </div>
+      <p class="service-desc">
+        Build confidence and fluency through structured conversation sessions. 
+        Real-world topics, pronunciation coaching, and natural speech patterns.
+      </p>
+    </div>
+
+    <div class="service-item reveal reveal-delay-1">
+      <span class="service-num">03</span>
+      <div class="service-icon-wrap">
+        <svg class="service-svg-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="7" y="10" width="26" height="20" rx="2" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="100" stroke-dashoffset="100" style="animation: drawLine 1.5s 0.7s forwards ease-out;"/>
+          <path d="M15 22 l3 3 7-8" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="service-title">IELTS / TOEFL Prep</h3>
+      </div>
+      <p class="service-desc">
+        Expert exam preparation with a TOEFL-certified instructor. 
+        Targeted strategies for each section — Reading, Listening, Speaking, and Writing.
+      </p>
+    </div>
+
+    <div class="service-item reveal reveal-delay-2">
+      <span class="service-num">04</span>
+      <div class="service-icon-wrap">
+        <svg class="service-svg-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="20,6 36,34 4,34" stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-dasharray="100" stroke-dashoffset="100" style="animation: drawLine 1.5s 0.8s forwards ease-out;"/>
+          <line x1="20" y1="16" x2="20" y2="26" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="20" cy="30" r="1.5" fill="var(--accent)"/>
+        </svg>
+        <h3 class="service-title">Academic Writing</h3>
+      </div>
+      <p class="service-desc">
+        Elevate your academic writing — essays, research papers, and reports. 
+        Drawing on PhD-level academic experience to teach structure, argumentation, and style.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUOTE ===== -->
+<div class="quote-band">
+  <p class="quote-text">
+    Language is the road map of a culture. It tells you where its people come from and where they are going.
+  </p>
+  <p class="quote-source">— Rita Mae Brown</p>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="contact-section" id="contact">
+  <div class="section-header reveal">
+    <span class="section-number">04 — Contact</span>
+    <h2 class="section-title">Start Your<br><em>Journey</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p>
+        Ready to take your English to the next level? Whether you're preparing for an exam, 
+        looking to improve conversational fluency, or need academic writing guidance — 
+        I'm here to help you reach your goals.
+      </p>
+      <p>
+        Reach out via Telegram to discuss your learning objectives and find the right approach for you. 
+        All levels welcome.
+      </p>
+
+      <a href="https://t.me/rejabova_m" target="_blank" rel="noopener" class="contact-tg">
+        <!-- Telegram SVG -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.067l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.88 13.967l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.936.438z"/>
+        </svg>
+        Message on Telegram: @rejabova_m
+      </a>
+
+      <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <span style="font-size:0.75rem;color:var(--text-3);font-family:'Space Mono',monospace;letter-spacing:0.1em;">AVAILABLE FOR:</span>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+        <span style="background:var(--accent-glow-2);border:1px solid var(--card-border);border-radius:2px;padding:0.3rem 0.7rem;font-size:0.72rem;color:var(--text-2);">Online Sessions</span>
+        <span style="background:var(--accent-glow-2);border:1px solid var(--card-border);border-radius:2px;padding:0.3rem 0.7rem;font-size:0.72rem;color:var(--text-2);">All Levels</span>
+        <span style="background:var(--accent-glow-2);border:1px solid var(--card-border);border-radius:2px;padding:0.3rem 0.7rem;font-size:0.72rem;color:var(--text-2);">Flexible Schedule</span>
+      </div>
+    </div>
+
+    <div class="contact-card reveal reveal-delay-2">
+      <h3>Nigora Rejabova</h3>
+      <p>English Language Educator & PhD Researcher</p>
+
+      <div class="contact-row">
+        <div class="contact-row-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.63 1.1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16z"/></svg>
+        </div>
+        <div>
+          <div class="contact-row-label">Telegram</div>
+          <div class="contact-row-value">@rejabova_m</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-row-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <div class="contact-row-label">Qualification</div>
+          <div class="contact-row-value">Master's Degree + PhD Candidate</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-row-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div class="contact-row-label">Certifications</div>
+          <div class="contact-row-value">TOEFL Certified</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-row-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div>
+          <div class="contact-row-label">Languages</div>
+          <div class="contact-row-value">English · Korean · Uzbek</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p class="footer-copy">© 2025 <span>Nigora Rejabova</span>. All rights reserved.</p>
+  <a href="#home" class="footer-back">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    Back to top
+  </a>
+</footer>
+
+<script>
+// ===== CUSTOM CURSOR =====
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx}px, ${my}px)`;
+});
+
+function animateCursor() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx}px, ${ry}px)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// ===== THEME TOGGLE =====
+const themeToggle = document.getElementById('themeToggle');
+const overlay = document.getElementById('themeOverlay');
+const html = document.documentElement;
+
+themeToggle.addEventListener('click', function(e) {
+  const rect = themeToggle.getBoundingClientRect();
+  const ox = rect.left + rect.width / 2;
+  const oy = rect.top + rect.height / 2;
+
+  overlay.style.setProperty('--ox', ox + 'px');
+  overlay.style.setProperty('--oy', oy + 'px');
+  overlay.classList.add('animating');
+
+  setTimeout(() => {
+    const current = html.getAttribute('data-theme');
+    html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  }, 280);
+
+  setTimeout(() => {
+    overlay.classList.remove('animating');
+  }, 750);
+});
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ===== 3D CARD MOUSE PARALLAX =====
+const heroVisual = document.querySelector('.hero-visual');
+const wrapper3d = document.querySelector('.hero-3d-wrapper');
+
+if (heroVisual && wrapper3d) {
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    wrapper3d.style.setProperty('animation', 'none');
+    wrapper3d.style.transform = `rotateY(${-8 + x * 6}deg) rotateX(${4 - y * 4}deg) translateY(${-y * 8}px)`;
+  });
+
+  heroVisual.addEventListener('mouseleave', () => {
+    wrapper3d.style.removeProperty('animation');
+    wrapper3d.style.removeProperty('transform');
+  });
+}
+
+// ===== STATS 3D TILT =====
+const statsCard = document.querySelector('.stats-3d-card');
+if (statsCard) {
+  statsCard.addEventListener('mousemove', (e) => {
+    const rect = statsCard.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+    statsCard.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+  statsCard.addEventListener('mouseleave', () => {
+    statsCard.style.transform = 'rotateY(-6deg) rotateX(3deg)';
+  });
+}
+
+// ===== CREDENTIAL CARDS 3D =====
+document.querySelectorAll('.cred-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+    card.style.transform = `translateY(-6px) rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ===== NAV SCROLL STYLE =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 80) {
+    nav.style.padding = '1rem 3rem';
+  } else {
+    nav.style.padding = '1.5rem 3rem';
+  }
+});
+</script>
+</body>
+</html>
